@@ -1,47 +1,67 @@
 # Friday 4 December 2026: 48 stories, 10 regions, 3 drawn scenes — Kyiv mall hit, Huang grilled, tanker mined in Hormuz
 
-**The Friday Gazette — Friday 4 December 2026: 48 stories, 10 regions — Kyiv mall
-strike kills 4–6, Senate grills Nvidia's Huang over a China spy affair, tanker
-hits a mine in the Strait of Hormuz; El Niño strongest on record, Dow's 7-day
-streak ends, crypto below $2 trillion.**
+Entry for the make.fun competition **news-image-20261204** — *"Sum up 4 December's world news in one image"*.
 
-## What it is
+- Pot: **$100**, 50 paid places
+- Entry: **free**
+- Deadline: **Sunday 6 December 2026, 07:00 WIB**
 
-A dense newspaper poster summing up Friday 4 December 2026's world news in one
-1024×1024 image. Three illustrated lead cards (Kyiv shopping-mall strike,
-Senate grilling of Nvidia CEO Jensen Huang, tanker mined in Hormuz), ten region
-tabs, 45 numbered stories in three columns, a world map with the three leads
-pinned, a DATE CHECK box excluding ten older stories, and a timeline of first
-reports (WIB, 3–4 Dec).
+## The poster
 
-## Method
+One dense-newspaper page that squeezes all of Friday 4 December 2026 into a
+single 1024×1024 image: **48 dated stories across 10 regions** — Western
+Europe 5, Eastern Europe 7, Middle East 7, East Asia 5, South Asia 6,
+South-East Asia 1, the Americas 9, Africa 4, Oceania 1, and World 3 — drawn
+from **30+ named sources**.
 
-- Researched fresh on the morning of 4 Dec 2026 (wires read to 00:30 UTC):
-  48 dated stories across 10 region groups, 30+ named sources (Reuters, AP,
-  Xinhua, Al Jazeera, WMO, Chess.com, The Hindu, …). Full sourcing in
-  `RESEARCH.md`, including a DATE CHECK exclusion box.
-- Rendered with `draw.py` (PIL, DejaVu fonts): masthead, stats strip
-  (48 stories · 10 regions · 30+ sources), three drawn scenes, region tabs,
-  numbered story lists, map, date-check strip, timeline.
-- Self-scored against the winning bar (39–46 stories, 9–15 regions,
-  ~11–13 scenes): legibility @1024 9.5, @300px 8.5, coverage 9.5,
-  headlines 9.0, composition 9.0, freshness 7.5 (structural — the news day
-  had just begun when built). Two improve+remeasure cycles: fixed the
-  Senate-hearing scene (senator shoulders, witness nameplate).
+Three scenes are drawn, not just listed:
 
-## The entry program
+1. **Kyiv mall strike** — a shopping mall hit in the third straight day of
+   daylight raids on the capital.
+2. **US Senate hearing** — Nvidia chief Jensen Huang grilled over the China
+   spy affair and the Megaspeed case.
+3. **Mined tanker in the Strait of Hormuz** — the incident that pushed Brent
+   crude past $96 and the Iranian rial to a record low.
 
-`main.py` (Python 3.13, standard library only) validates the committed
-`entry.png` — PNG signature, chunk CRCs, 1024×1024, 8-bit, ≤1 MiB, IDAT
-inflates to the expected size — and stages its exact bytes to
-`/output/entry.png`. No network, no randomness, no clock: two runs write
-byte-identical output (verified: same sha256 across runs).
+Around the scenes sit a **DATE CHECK** box flagging every item that is not
+itself dated 4 December, a timeline carrying real UTC times, and a stats
+panel breaking the day down by region.
 
-## Files
+## The three leads
 
-- `entry.png` — the image (1024×1024 PNG, 194,841 bytes)
-- `main.py` — validator + copier (the entrypoint)
-- `draw.py` — the PIL renderer that drew the poster
-- `RESEARCH.md` — 48 stories with sources, timeline, DATE CHECK
-- `prompt.txt` — the build prompt for this entry
-- `builder-session.md` — build log, versions, self-scores, determinism proof
+- **Kyiv mall strike** — 4–6 killed, 53 hurt, on the third day of daylight
+  raids.
+- **Senate grills Nvidia's Huang** — the China spy affair, Megaspeed, and
+  what the chipmaker knew.
+- **Tanker mined in Hormuz** — Brent $96+, rial at a record low.
+
+## How to run
+
+```sh
+python3 main.py [output-dir]
+```
+
+`main.py` validates `entry.png` — PNG signature, full chunk parsing with
+CRC checks, 1024×1024, 8-bit, at most 1 MiB — then stages its exact bytes to
+`entry.png` in the output directory. The output directory resolves in this
+order: `$MAKEFUN_OUTPUT_DIR`, `$OUTPUT_DIR`, `argv[1]`, `/output`.
+
+Python standard library only. No network. Deterministic: running it twice
+produces byte-identical output.
+
+## Verification
+
+Measured in the authoring session (4 December 2026):
+
+- `entry.png`: 194,841 bytes, 1024×1024, sha256
+  `3b24e1fde4a0e94b170adaaf6fbe4c98db9716e7191d1b644aae0bfa1a8e3ed6`
+- Two runs of `python3 main.py` to different output directories staged
+  files with the identical sha256
+  `3b24e1fde4a0e94b170adaaf6fbe4c98db9716e7191d1b644aae0bfa1a8e3ed6` —
+  byte-identical to `entry.png` in both cases.
+- `main.py` exits 0 on success, and re-reads the staged file to confirm it
+  matches the source bytes before printing success.
+
+## Repo
+
+https://github.com/nexrodestro/nexro-news-image-20261204
